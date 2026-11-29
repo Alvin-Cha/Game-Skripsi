@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://c1lajj7g646oc" path="res://scripts/teleport.gd" id="4_lbyui"]
 [ext_resource type="PackedScene" uid="uid://bmn4chwcx6y5v" path="res://scenes/enemy/enemy.tscn" id="5_4y3ic"]
 [ext_resource type="PackedScene" uid="uid://bghbi3of1tu40" path="res://assets/furniture/shelf_final.glb" id="6_alg7w"]
+[ext_resource type="Script" uid="uid://dybr38xu7snct" path="res://scripts/triggerBox.gd" id="7_lgp83"]
 [ext_resource type="PackedScene" uid="uid://i0pvrmysrqrb" path="res://scenes/main/2nd_level.tscn" id="7_lv2"]
 
 [sub_resource type="Environment" id="Environment_526id"]
@@ -26,9 +27,12 @@ size = Vector3(3.0089111, 1, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_riqys"]
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_riqys"]
+size = Vector3(1, 1, 6.236328)
+
 [node name="World" type="Node3D" unique_id=1551797016]
 
-[node name="Player" parent="." unique_id=493579035 instance=ExtResource("1_skq2i")]
+[node name="Player" parent="." unique_id=493579035 groups=["player"] instance=ExtResource("1_skq2i")]
 transform = Transform3D(1, 0, 0, 0, 1.0000001, 0, 0, 0, 1.0000001, -18.52138, 0.75289303, 0.7260232)
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="Player" unique_id=2111294293]
@@ -60,12 +64,14 @@ material = ExtResource("2_v21a4")
 
 [node name="Wall3" type="CSGBox3D" parent="Walls" unique_id=790902715]
 transform = Transform3D(-0.017319076, 0, 0.17756219, 0, 1.0260723, 0, -0.5273694, 0, -0.0058312328, -24.446606, -4.125589, -5.2937956)
+visible = false
 use_collision = true
 size = Vector3(13.116646, 27.52893, 1)
 material = ExtResource("2_v21a4")
 
 [node name="Wall4" type="CSGBox3D" parent="Walls" unique_id=1679254668]
 transform = Transform3D(-7.15591e-05, 0, -0.026621703, 0, 1.0528241, 0, 0.2791071, 0, -0.008704273, -24.201826, -5.821323, 9.170973)
+visible = false
 use_collision = true
 size = Vector3(24.875645, 29.548965, 12.372925)
 material = ExtResource("2_v21a4")
@@ -100,6 +106,7 @@ material = SubResource("StandardMaterial3D_0aorq")
 
 [node name="EntranceF1" type="CSGBox3D" parent="Lifts" unique_id=1837393088]
 transform = Transform3D(0.72639775, 0, 0, 0, 1.012952, 0, 0, 0, 0.27397165, -23.241007, 3.3595023, 1.8929696)
+visible = false
 use_collision = true
 size = Vector3(4, 5, 11)
 material = SubResource("StandardMaterial3D_0aorq")
@@ -113,10 +120,6 @@ next_scene = ExtResource("7_lv2")
 shape = SubResource("BoxShape3D_lift1")
 
 [node name="Enemy_NPC" type="Node" parent="." unique_id=344372900]
-
-[node name="Enemy" parent="Enemy_NPC" unique_id=1489694662 node_paths=PackedStringArray("player") instance=ExtResource("5_4y3ic")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.4256406, 0.63266104, 2.1152194)
-player = NodePath("../../Player")
 
 [node name="Placeholders" type="Node" parent="." unique_id=480387005]
 
@@ -185,3 +188,17 @@ transform = Transform3D(0.9892599, 0, 0.22977471, 0, 1, 0, -0.14616711, 0, 1.555
 
 [node name="shelf6" parent="." unique_id=901062102 instance=ExtResource("6_alg7w")]
 transform = Transform3D(0.54223704, 0.84012645, -0.020268396, -0.840201, 0.542274, -0.0011103286, 0.006398447, 0.011215933, 1.571869, -1.094553, 2.7547376, 7.6028786)
+
+[node name="Marker3D" type="Marker3D" parent="." unique_id=316410774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1347675, 1.169821, 1.6057861)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=757361357 node_paths=PackedStringArray("spawn_point")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.8280735, 1.169821, 2.1332066)
+script = ExtResource("7_lgp83")
+enemy_scene = ExtResource("5_4y3ic")
+spawn_point = NodePath("../Marker3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=2007013235]
+shape = SubResource("BoxShape3D_riqys")
+
+[connection signal="body_entered" from="Area3D" to="Area3D" method="_on_body_entered"]
