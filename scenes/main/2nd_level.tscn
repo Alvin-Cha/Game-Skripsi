@@ -129,6 +129,10 @@ size = Vector3(65, 15, 0.2)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.432816, 7.610036, -64.14241)
 size = Vector3(23.195663, 15, 0.2)
 
+[node name="Wall10" type="CSGBox3D" parent="Walls" unique_id=1444102431]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.39802, 3.0606585, -64.14241)
+size = Vector3(23.195663, 5.901245, 0.2)
+
 [node name="Wall8" type="CSGBox3D" parent="Walls" unique_id=312921056]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.010952, 7.610036, -49.267124)
 size = Vector3(21.810303, 15, 0.2)
