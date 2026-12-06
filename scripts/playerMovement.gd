@@ -2,7 +2,9 @@ extends CharacterBody3D
 
 
 const SPEED = 5.0
-const DASH_VELOCITY = 5.0
+const DASH_SPEED = 15.0
+const DASH_DURATION = 0.2
+const DASH_COOLDOWN = 3.0
 const BULLET_SCENE = preload("res://scenes/player/bulletPlayer.tscn")
 
 var hp: int = 3
@@ -14,6 +16,13 @@ var is_parrying: bool = false
 var parry_timer: float = 0.0
 var parry_cooldown_timer: float = 0.0
 var has_parried_successfully: bool = false
+
+var is_dashing: bool = false
+var dash_timer: float = 0.0
+var dash_cooldown_timer: float = 0.0
+var dash_direction: Vector3 = Vector3.ZERO
+var last_move_direction: Vector3 = Vector3.FORWARD
+
 @onready var character_model = $CharacterModel
 
 func update_hearts() -> void:
@@ -39,11 +48,22 @@ func _physics_process(delta: float) -> void:
 			if not has_parried_successfully:
 				parry_cooldown_timer = 5.0
 
+	# Handle dash cooldown timer
+	if dash_cooldown_timer > 0.0:
+		dash_cooldown_timer -= delta
+
+	# Handle dash timer
+	if is_dashing:
+		dash_timer -= delta
+		if dash_timer <= 0.0:
+			is_dashing = false
+
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
 	if hp <= 0:
+		is_dashing = false
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 		move_and_slide()
@@ -54,16 +74,14 @@ func _physics_process(delta: float) -> void:
 		#velocity.y = JUMP_VELOCITY
 
 	# Get the input direction and handle the movement/deceleration.
-	var input_dir := Vector2.ZERO
-	if Input.is_key_pressed(KEY_D): input_dir.x += 1
-	if Input.is_key_pressed(KEY_A): input_dir.x -= 1
-	if Input.is_key_pressed(KEY_S): input_dir.y += 1
-	if Input.is_key_pressed(KEY_W): input_dir.y -= 1
-	input_dir = input_dir.normalized()
-	
-	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	
-	if direction:
+	var direction := get_move_direction()
+	if direction != Vector3.ZERO:
+		last_move_direction = direction
+
+	if is_dashing:
+		velocity.x = dash_direction.x * DASH_SPEED
+		velocity.z = dash_direction.z * DASH_SPEED
+	elif direction:
 		velocity.x = direction.x * SPEED
 		velocity.z = direction.z * SPEED
 	else:
@@ -98,6 +116,25 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventKey and event.keycode == KEY_F and event.pressed and not event.echo:
 		if hp > 0 and not is_parrying and parry_cooldown_timer <= 0.0:
 			start_parry()
+	elif event is InputEventKey and event.keycode == KEY_SPACE and event.pressed and not event.echo:
+		if hp > 0 and not is_dashing and dash_cooldown_timer <= 0.0:
+			start_dash()
+
+func get_move_direction() -> Vector3:
+	var input_dir := Vector2.ZERO
+	if Input.is_key_pressed(KEY_D): input_dir.x += 1
+	if Input.is_key_pressed(KEY_A): input_dir.x -= 1
+	if Input.is_key_pressed(KEY_S): input_dir.y += 1
+	if Input.is_key_pressed(KEY_W): input_dir.y -= 1
+	input_dir = input_dir.normalized()
+	return (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+
+func start_dash() -> void:
+	var move_dir := get_move_direction()
+	dash_direction = move_dir if move_dir != Vector3.ZERO else last_move_direction
+	is_dashing = true
+	dash_timer = DASH_DURATION
+	dash_cooldown_timer = DASH_COOLDOWN
 
 func start_parry() -> void:
 	is_parrying = true
