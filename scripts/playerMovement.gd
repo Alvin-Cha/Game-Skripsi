@@ -14,8 +14,8 @@ var is_parrying: bool = false
 var parry_timer: float = 0.0
 var parry_cooldown_timer: float = 0.0
 var has_parried_successfully: bool = false
-@onready var character_model = $Character
-@onready var anim_player: AnimationPlayer = $"Character/AnimationPlayer"
+@onready var character_model = $CharacterModel
+@onready var anim_player: AnimationPlayer = $"CharacterModel/AnimationPlayer"
 
 func update_hearts() -> void:
 	for i in range(heart_textures.size()):
