@@ -18,6 +18,8 @@ func _physics_process(delta: float) -> void:
 
 func _on_body_entered(body: Node3D) -> void:
 	if not is_player_bullet and "Player" in body.name and body.has_method("take_damage"):
+		if body.get("is_dashing"):
+			return
 		if body.get("is_parrying"):
 			direction = -direction
 			is_player_bullet = true
