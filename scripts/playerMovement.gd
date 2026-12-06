@@ -14,7 +14,8 @@ var is_parrying: bool = false
 var parry_timer: float = 0.0
 var parry_cooldown_timer: float = 0.0
 var has_parried_successfully: bool = false
-@onready var character_model = $CharacterModel
+@onready var character_model = $Character
+@onready var anim_player: AnimationPlayer = $"Character/AnimationPlayer"
 
 func update_hearts() -> void:
 	for i in range(heart_textures.size()):
@@ -60,6 +61,11 @@ func _physics_process(delta: float) -> void:
 	if Input.is_key_pressed(KEY_S): input_dir.y += 1
 	if Input.is_key_pressed(KEY_W): input_dir.y -= 1
 	input_dir = input_dir.normalized()
+
+	if input_dir != Vector2.ZERO:
+		anim_player.play("mixamo_com")
+	else:
+		anim_player.play("Take 001")
 	
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
 	
