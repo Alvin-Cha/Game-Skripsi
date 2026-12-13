@@ -24,6 +24,7 @@ var dash_direction: Vector3 = Vector3.ZERO
 var last_move_direction: Vector3 = Vector3.FORWARD
 
 @onready var character_model = $CharacterModel
+@onready var anim_player: AnimationPlayer = $"CharacterModel/AnimationPlayer"
 
 func update_hearts() -> void:
 	for i in range(heart_textures.size()):
@@ -74,6 +75,21 @@ func _physics_process(delta: float) -> void:
 		#velocity.y = JUMP_VELOCITY
 
 	# Get the input direction and handle the movement/deceleration.
+	var input_dir := Vector2.ZERO
+	if Input.is_key_pressed(KEY_D): input_dir.x += 1
+	if Input.is_key_pressed(KEY_A): input_dir.x -= 1
+	if Input.is_key_pressed(KEY_S): input_dir.y += 1
+	if Input.is_key_pressed(KEY_W): input_dir.y -= 1
+	input_dir = input_dir.normalized()
+
+	if input_dir != Vector2.ZERO:
+		anim_player.play("mixamo_com")
+	else:
+		anim_player.play("Take 001")
+	
+	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	
+	if direction:
 	var direction := get_move_direction()
 	if direction != Vector3.ZERO:
 		last_move_direction = direction
