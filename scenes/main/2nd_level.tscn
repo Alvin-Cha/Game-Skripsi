@@ -129,6 +129,14 @@ size = Vector3(65, 15, 0.2)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.432816, 7.610036, -64.14241)
 size = Vector3(23.195663, 15, 0.2)
 
+[node name="Wall12" type="CSGBox3D" parent="Walls" unique_id=631987425]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.902534, 7.610036, -49.271618)
+size = Vector3(66.1351, 15, 0.2)
+
+[node name="Wall11" type="CSGBox3D" parent="Walls" unique_id=562401985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -33.904392, 7.610036, -113.63897)
+size = Vector3(66.13882, 15, 0.2)
+
 [node name="Wall10" type="CSGBox3D" parent="Walls" unique_id=1444102431]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -55.39802, 3.0606585, -64.14241)
 size = Vector3(23.195663, 5.901245, 0.2)
@@ -219,8 +227,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -57.162876, 7.610036, -91.992
 size = Vector3(19.553215, 15, 0.2)
 
 [node name="Wall23" type="CSGBox3D" parent="Walls" unique_id=810743263]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -66.88661, 7.610036, -102.80705)
-size = Vector3(21.821045, 15, 0.2)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -66.88661, 7.610036, -81.46011)
+size = Vector3(64.51492, 15, 0.2)
 
 [node name="Lifts" type="Node" parent="." unique_id=1919192080]
 
@@ -231,3 +239,6 @@ material = SubResource("StandardMaterial3D_bhunq")
 
 [node name="Player" parent="." unique_id=493579035 instance=ExtResource("2_plr")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.92578, 1, -2)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1078438490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 94.67194, 55.858513, -119.10824)
