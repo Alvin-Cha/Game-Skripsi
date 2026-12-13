@@ -99,9 +99,9 @@ material = ExtResource("3_lgp83")
 [node name="Lifts" type="Node" parent="." unique_id=1457034112]
 
 [node name="LiftF1" type="CSGBox3D" parent="Lifts" unique_id=1843253667]
-transform = Transform3D(0.52765363, 0, 0, 0, 1.0260717, 0, 0, 0, 0.075060464, 13.36471, -4.6971593, -8.539116)
+transform = Transform3D(0.52765363, 0, 0, 0, 1.0260717, 0, 0, 0, 0.075060464, 13.36471, 2.36052, -8.539116)
 use_collision = true
-size = Vector3(4, 21.230438, 11)
+size = Vector3(4, 7.4737396, 11)
 material = SubResource("StandardMaterial3D_0aorq")
 
 [node name="EntranceF1" type="CSGBox3D" parent="Lifts" unique_id=1837393088]
