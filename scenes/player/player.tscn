@@ -869,9 +869,9 @@ _data = {
 script = ExtResource("1_g2els")
 heart_textures = [NodePath("CanvasLayer/HBoxContainer/TextureRect"), NodePath("CanvasLayer/HBoxContainer/TextureRect2"), NodePath("CanvasLayer/HBoxContainer/TextureRect3")]
 
-[node name="Character" type="Node3D" parent="." unique_id=1559268414]
+[node name="CharacterModel" type="Node3D" parent="." unique_id=1559268414]
 
-[node name="Skeleton3D" type="Skeleton3D" parent="Character" unique_id=158660936]
+[node name="Skeleton3D" type="Skeleton3D" parent="CharacterModel" unique_id=158660936]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 bones/0/name = "mixamorig_Hips"
 bones/0/parent = -1
@@ -1329,17 +1329,17 @@ bones/64/position = Vector3(3.1880578e-11, 0.1, 5.687534e-11)
 bones/64/rotation = Quaternion(-3.109963e-10, -1.6601844e-16, -1.7347235e-18, 1)
 bones/64/scale = Vector3(1, 1, 1)
 
-[node name="Alpha_Surface" type="MeshInstance3D" parent="Character/Skeleton3D" unique_id=619741115]
+[node name="Alpha_Surface" type="MeshInstance3D" parent="CharacterModel/Skeleton3D" unique_id=619741115]
 mesh = SubResource("ArrayMesh_werp4")
 skin = SubResource("Skin_q3fbr")
 skeleton = NodePath("..")
 
-[node name="Alpha_Joints" type="MeshInstance3D" parent="Character/Skeleton3D" unique_id=144986214]
+[node name="Alpha_Joints" type="MeshInstance3D" parent="CharacterModel/Skeleton3D" unique_id=144986214]
 mesh = SubResource("ArrayMesh_jnvj4")
 skin = SubResource("Skin_q3fbr")
 skeleton = NodePath("..")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="Character" unique_id=271836881]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="CharacterModel" unique_id=271836881]
 libraries/ = SubResource("AnimationLibrary_wu03d")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1083685442]
