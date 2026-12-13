@@ -88,9 +88,7 @@ func _physics_process(delta: float) -> void:
 		anim_player.play("Take 001")
 	
 	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	
-	if direction:
-	var direction := get_move_direction()
+
 	if direction != Vector3.ZERO:
 		last_move_direction = direction
 
