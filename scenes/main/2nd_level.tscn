@@ -230,10 +230,20 @@ size = Vector3(19.553215, 15, 0.2)
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -66.88661, 7.610036, -81.46011)
 size = Vector3(64.51492, 15, 0.2)
 
+[node name="Wall24" type="CSGBox3D" parent="Walls/Wall23" unique_id=1845651757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24.740002, -4.0111694, 0)
+operation = 2
+size = Vector3(9.961489, 6.977661, 0.2)
+
 [node name="Lifts" type="Node" parent="." unique_id=1919192080]
 
 [node name="LiftConnectorLevel1" type="CSGBox3D" parent="Lifts" unique_id=1561978685]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 53.92578, 7.6088085, 5.710435)
+size = Vector3(10, 15, 10)
+material = SubResource("StandardMaterial3D_bhunq")
+
+[node name="LiftConnectorLevel2" type="CSGBox3D" parent="Lifts" unique_id=1697238602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.07179, 7.6088085, -118.395874)
 size = Vector3(10, 15, 10)
 material = SubResource("StandardMaterial3D_bhunq")
 
