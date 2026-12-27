@@ -47,9 +47,9 @@ light_energy = 0.5
 [node name="Walls" type="Node" parent="." unique_id=669630667]
 
 [node name="Wall1" type="CSGBox3D" parent="Walls" unique_id=235751603]
-transform = Transform3D(0.72639775, 0, 0, 0, 1.012952, 0, 0, 0, 0.42149484, -17.852028, -4.0508604, -8.532492)
+transform = Transform3D(0.72639775, 0, 0, 0, 1.012952, 0, 0, 0, 0.42149484, -17.852028, -6.050396, -8.532492)
 use_collision = true
-size = Vector3(17.994904, 27.52893, 1)
+size = Vector3(17.994904, 31.476868, 1)
 material = ExtResource("2_v21a4")
 
 [node name="Wall2" type="CSGBox3D" parent="Walls" unique_id=408544584]
@@ -59,9 +59,9 @@ size = Vector3(38.11084, 9, 1)
 material = ExtResource("2_v21a4")
 
 [node name="Wall3" type="CSGBox3D" parent="Walls" unique_id=790902715]
-transform = Transform3D(-0.017319076, 0, 0.17756219, 0, 1.0260723, 0, -0.5273694, 0, -0.0058312328, -24.446606, -4.125589, -5.2937956)
+transform = Transform3D(-0.017319076, 0, 0.17756219, 0, 1.0260723, 0, -0.5273694, 0, -0.0058312328, -24.446606, -5.7298446, -5.2937956)
 use_collision = true
-size = Vector3(13.116646, 27.52893, 1)
+size = Vector3(13.116646, 30.655914, 1)
 material = ExtResource("2_v21a4")
 
 [node name="Wall4" type="CSGBox3D" parent="Walls" unique_id=1679254668]
@@ -77,9 +77,9 @@ size = Vector3(68.54114, 8.882874, 1)
 material = ExtResource("2_v21a4")
 
 [node name="Wall6" type="CSGBox3D" parent="Walls" unique_id=2056285916]
-transform = Transform3D(-2.3064475e-08, 0, -0.30617294, 0, 1.0260725, 0, 0.3061797, 0, -7.765875e-09, -11.22111, -8.579105, -5.300889)
+transform = Transform3D(-2.3064475e-08, 0, -0.30617294, 0, 1.0260725, 0, 0.3061797, 0, -7.765875e-09, -11.22111, -10.261308, -5.300889)
 use_collision = true
-size = Vector3(22.671051, 18.320099, 1)
+size = Vector3(22.671051, 21.599014, 1)
 material = ExtResource("2_v21a4")
 
 [node name="Wall7" type="CSGBox3D" parent="Walls" unique_id=1246686578]
@@ -94,16 +94,16 @@ use_collision = true
 size = Vector3(42.14689, 21.58339, 1)
 material = ExtResource("2_v21a4")
 
-[node name="Wall10" type="CSGBox3D" parent="Walls" unique_id=227347279]
-transform = Transform3D(0.3061797, 0, 5.617367e-09, 0, 1.0260724, 0, 9.680936e-09, 0, 0.30617294, 2.4894342, -10.253291, 12.0468235)
+[node name="Wall9" type="CSGBox3D" parent="Walls" unique_id=542817731]
+transform = Transform3D(0.3061797, 0, 5.617367e-09, 0, 1.0260724, 0, 9.680936e-09, 0, 0.30617294, -17.812902, -10.28338, -1.7122245)
 use_collision = true
-size = Vector3(91.00398, 21.58339, 1)
+size = Vector3(42.899616, 21.642036, 1)
 material = ExtResource("2_v21a4")
 
-[node name="Wall9" type="CSGBox3D" parent="Walls" unique_id=542817731]
-transform = Transform3D(0.3061797, 0, 5.617367e-09, 0, 1.0260724, 0, 9.680936e-09, 0, 0.30617294, -17.812902, -8.680365, -1.7122245)
+[node name="Wall10" type="CSGBox3D" parent="Walls" unique_id=227347279]
+transform = Transform3D(0.3061797, 0, 5.617367e-09, 0, 1.0260724, 0, 9.680936e-09, 0, 0.30617294, 2.5268154, -10.253291, 12.03562)
 use_collision = true
-size = Vector3(42.899616, 18.517471, 1)
+size = Vector3(90.7598, 21.58339, 0.92681885)
 material = ExtResource("2_v21a4")
 
 [node name="Floor" type="Node" parent="." unique_id=1969638465]
