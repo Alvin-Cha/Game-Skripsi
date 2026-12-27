@@ -71,7 +71,6 @@ material = ExtResource("2_v21a4")
 
 [node name="Wall4" type="CSGBox3D" parent="Walls" unique_id=1679254668]
 transform = Transform3D(-7.15591e-05, 0, -0.026621703, 0, 1.0528241, 0, 0.2791071, 0, -0.008704273, -24.201826, -5.821323, 9.170973)
-visible = false
 use_collision = true
 size = Vector3(24.875645, 29.548965, 12.372925)
 material = ExtResource("2_v21a4")
