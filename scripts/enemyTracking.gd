@@ -12,10 +12,13 @@ var enemy_type: int = 0
 @export var player: Node3D
 
 func _ready() -> void:
+	if player == null:
+		player = get_tree().get_first_node_in_group("player")
+	
 	enemy_type = randi() % 3
 	if enemy_type == 0:
 		speed = 1.0
-		hp = 4
+		hp = 40
 		apply_visual_tint(Color(0.2, 0.8, 0.4)) # Green/Teal for slow tanky enemy
 	elif enemy_type == 1:
 		speed = 2.0
@@ -119,15 +122,8 @@ func take_damage(amount: int) -> void:
 		die()
 
 func die() -> void:
-	var new_enemy = load("res://scenes/enemy/enemy.tscn").instantiate()
-	
 	var angle = randf() * PI * 2.0
 	var radius = 8.0
 	var random_pos = Vector3(cos(angle) * radius, position.y, sin(angle) * radius)
 	var center = Vector3(0, 0, 0) 
-	
-	new_enemy.position = center + random_pos
-	new_enemy.player = player
-	
-	get_parent().call_deferred("add_child", new_enemy)
 	queue_free()
